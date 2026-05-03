@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看广告领WiFi密码</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background:#f5f5f5;font-family:微软雅黑;text-align:center;padding:30px 20px;}
+        .box{background:#fff;border-radius:15px;padding:30px;margin:0 auto;max-width:400px;box-shadow:0 0 10px #ddd;}
+        .ad-box{background:#eee;height:200px;line-height:200px;border-radius:10px;margin-bottom:20px;color:#666;}
+        .wifi-info{display:none;margin-top:20px;font-size:18px;line-height:2.2;color:#333;}
+        .tip{color:red;margin:15px 0;font-size:16px;}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>请观看15秒广告获取WiFi密码</h3>
+        <div class="ad-box">视频广告播放区域</div>
+        <div class="tip">剩余等待时间：<span id="time">15</span> 秒</div>
+
+        <!-- 这里后面改成你自己的WiFi名称和密码 -->
+        <div class="wifi-info" id="wifi">
+            WiFi名称：1111<br>
+            WiFi密码：123456789
+        </div>
+    </div>
+
+    <script>
+        let t = 15;
+        let timer = setInterval(function(){
+            t--;
+            document.getElementById('time').innerText = t;
+            if(t <= 0){
+                clearInterval(timer);
+                document.getElementById('wifi').style.display = 'block';
+                document.querySelector('.tip').innerText = "广告观看完成，WiFi密码已显示！";
+            }
+        },1000);
+    </script>
+</body>
+</html>
